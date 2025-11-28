@@ -1,0 +1,34 @@
+{
+  "name": "remibot",
+  "version": "4.0.0",
+  "description": "Advanced WhatsApp Bot with AI Copilot, Broadcast System, and Image Processing",
+  "main": "index.js",
+   "scripts": {
+    "start":  "pm2 start index.js --name remibot --time --update-env --force",
+    "stop": "pm2 stop remibot",
+    "dev": "nodemon index.js",
+    "delete": "pm2 delete remibot",
+    "logs": "pm2 logs remibot",
+    "status": "pm2 status"
+  },
+  
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.4.0",
+    "axios": "^1.6.0",
+    "chalk": "^4.1.2",
+    "form-data": "^4.0.0",
+    "pino": "^8.15.0",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "broadcast",
+    "ai",
+    "copilot",
+    "anime",
+    "image-processing"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
