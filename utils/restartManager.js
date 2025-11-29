@@ -1,10 +1,10 @@
+// utils/restartManager.js - FINAL VERSION (NO LOGGER IMPORT)
 const fs = require('fs').promises;
 const path = require('path');
 
 const RESTART_FILE = path.join(__dirname, '../restart_pending.json');
 
 class RestartManager {
-  // ✅ TAMBAHKAN: alias untuk saveRestartRequest
   static async addPendingRestart(chatId) {
     return this.saveRestartRequest(chatId);
   }
@@ -19,8 +19,10 @@ class RestartManager {
       
       await fs.writeFile(RESTART_FILE, JSON.stringify(requests, null, 2));
       console.log(`✅ Saved restart request from ${chatId}`);
+      return true;
     } catch (error) {
-      console.error('❌ Failed to save restart request:', error);
+      console.error('❌ Failed to save restart request:', error.message);
+      return false;
     }
   }
 
@@ -30,10 +32,9 @@ class RestartManager {
       return JSON.parse(data);
     } catch (error) {
       if (error.code === 'ENOENT') {
-        // File doesn't exist - this is normal
         return null;
       }
-      console.error('❌ Error reading restart file:', error);
+      console.error('❌ Error reading restart file:', error.message);
       return null;
     }
   }
@@ -42,10 +43,13 @@ class RestartManager {
     try {
       await fs.unlink(RESTART_FILE);
       console.log('✅ Cleared restart pending file');
+      return true;
     } catch (error) {
-      if (error.code !== 'ENOENT') {
-        console.error('❌ Error clearing restart file:', error);
+      if (error.code === 'ENOENT') {
+        return true;
       }
+      console.error('❌ Error clearing restart file:', error.message);
+      return false;
     }
   }
 }
