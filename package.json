@@ -1,35 +1,39 @@
 {
   "name": "remibot",
-  "version": "4.0.0",
-  "description": "Advanced WhatsApp Bot with AI Copilot, Broadcast System, and Image Processing",
+  "version": "4.5.0",
+  "description": "RemiBot Next - Modern WhatsApp Bot with Interactive UI, AI Copilot, Broadcast Queue V2, and School Management",
   "main": "index.js",
   "scripts": {
     "start": "pm2 start index.js --name remibot --time --update-env --force",
     "stop": "pm2 stop remibot",
-    "dev": "nodemon index.js",
+    "dev": "node index.js",
+    "test": "node --test test/*.test.js",
     "delete": "pm2 delete remibot",
     "logs": "pm2 logs remibot",
     "status": "pm2 status"
   },
   "dependencies": {
-    "@whiskeysockets/baileys": "^7.0.0-rc.9",
+    "@whiskeysockets/baileys": "^7.0.0-rc14",
     "axios": "^1.6.0",
     "chalk": "^4.1.2",
     "form-data": "^4.0.0",
-    "mongoose": "^9.0.0",
     "pino": "^8.15.0",
-    "qrcode-terminal": "^0.12.0",
-    "uuid": "^13.0.0"
+    "qrcode-terminal": "^0.12.0"
   },
   "keywords": [
     "whatsapp",
     "bot",
+    "baileys",
     "broadcast",
     "ai",
     "copilot",
     "anime",
-    "image-processing"
+    "school-management"
   ],
-  "author": "Your Name",
-  "license": "MIT"
+  "author": "RemiBot Team",
+  "license": "MIT",
+  "allowScripts": {
+    "@whiskeysockets/baileys@7.0.0-rc14": true,
+    "protobufjs@7.6.5": true
+  }
 }
